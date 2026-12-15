@@ -1,0 +1,44 @@
+# Job crawler configuration
+
+search:
+  locations:
+    - "Vienna, Austria"
+  keywords:
+    # term is matched case-insensitively as a whole phrase; weight ranks jobs
+    - { term: "python", weight: 5 }
+    - { term: "machine learning", weight: 4 }
+    - { term: "data engineer", weight: 4 }
+    - { term: "backend", weight: 2 }
+  max_jobs_per_source: 40
+
+dedup:
+  # token-sort similarity (0-100); two jobs above this are the same posting
+  similarity_threshold: 90
+
+sources:
+  linkedin: true
+  # any public page; every job-looking link found on it is followed and scanned
+  pages: []
+  #  - "https://example.com/jobs"
+
+unsolicited:
+  # careers pages of companies you would apply to speculatively even without a posting;
+  # if no matching job is found, the company is still listed as an unsolicited target
+  careers_pages: []
+  #  - "https://example.com/careers"
+  # rows always present in the spreadsheet (fill in what you like)
+  manual_entries: []
+  #  - { company: "Acme GmbH", url: "https://acme.example/careers", notes: "Ask Anna, referral" }
+
+deadline:
+  days_before_alert: 7
+
+output:
+  spreadsheet: "data/jobs.xlsx"
+
+state:
+  db: "data/jobs.db"
+
+crawler:
+  request_delay_seconds: 1.5
+  request_timeout_seconds: 20
