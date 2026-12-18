@@ -35,6 +35,6 @@ jobs:
         run: |
           git config user.name "job-crawler"
           git config user.email "actions@github.com"
-          git add data/jobs.xlsx
+          git add -f data/jobs.xlsx
           git diff --cached --quiet || git commit -m "chore: update jobs spreadsheet [skip ci]"
           git push
